@@ -1,32 +1,23 @@
-----Surround
-local ok, nvim_surround = pcall(require, 'nvim-surround')
-if not ok then
-  return
+local has_mini_surround, _ = pcall(require, 'mini.surround')
+if has_mini_surround then
+  vim.b.minisurround_config = {
+    custom_surroundings = {
+      -- ["#"] = {
+      i = {
+        input = { '<%%# ().-() %%>' },
+        output = { left = '<%# ', right = ' %>' },
+      },
+      ['='] = {
+        input = { '<%%= ().-() %%>' },
+        output = { left = '<%= ', right = ' %>' },
+      },
+      ['-'] = {
+        input = { '<%% ().-() %%>' },
+        output = { left = '<% ', right = ' %>' },
+      },
+    },
+  }
 end
-
----@diagnostic disable-next-line: missing-fields
-nvim_surround.buffer_setup({
-  surrounds = {
-    ---@diagnostic disable-next-line: missing-fields
-    ['='] = {
-      add = { '<%= ', ' %>' },
-      find = '<%%= .- %%>',
-      delete = '^(<%%= )().-( %%>)()$',
-    },
-    ---@diagnostic disable-next-line: missing-fields
-    ['#'] = {
-      add = { '<%# ', ' %>' },
-      find = '<%%# .- %%>',
-      delete = '^(<%%# )().-( %%>)()$',
-    },
-    ---@diagnostic disable-next-line: missing-fields
-    ['-'] = {
-      add = { '<% ', ' %>' },
-      find = '<%% .- %%>',
-      delete = '^(<%% )().-( %%>)()$',
-    },
-  },
-})
 
 local function is_binding_line(line)
   return string.match(line, 'pry') or string.match(line, 'binding.pry')

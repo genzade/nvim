@@ -54,20 +54,29 @@ wk.add({
   },
 })
 
-----Surround
-local ok, nvim_surround = pcall(require, 'nvim-surround')
-if not ok then
-  return
-end
-
----@diagnostic disable-next-line: missing-fields
-nvim_surround.buffer_setup({
-  surrounds = {
-    ---@diagnostic disable-next-line: missing-fields
-    ['#'] = {
-      add = { '#{', '}' },
-      find = '(#{)[^}]-(})',
-      delete = '(#{)()[^}]-(})()',
+local has_mini_surround, _ = pcall(require, 'mini.surround')
+if has_mini_surround then
+  vim.b.minisurround_config = {
+    custom_surroundings = {
+      i = {
+        input = { '#{().-()}' },
+        output = { left = '#{', right = '}' },
+      },
+      w = {
+        input = { '%%w%(().-()%)' },
+        output = { left = '%w(', right = ')' },
+      },
+      I = {
+        input = { '%%i%(().-()%)' },
+        output = { left = '%i(', right = ')' },
+      },
+      -- d = {
+      --   output = { left = 'do\n', right = '\nend' },
+      -- },
+      -- -- Begin/rescue wrapper
+      -- r = {
+      --   output = { left = 'begin\n', right = '\nrescue => e\n  # handle error\nend' },
+      -- },
     },
-  },
-})
+  }
+end
