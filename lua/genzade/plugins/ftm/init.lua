@@ -26,6 +26,15 @@ return {
       })
     end, { desc = 'Toggle Lazy[G]it' })
 
+    if vim.fn.executable('claude') == 1 then
+      vim.keymap.set({ 'n', 't' }, '\\C', function()
+        ftm.toggle({
+          name = 'Claude AI',
+          cmd = 'claude',
+        })
+      end, { desc = 'Toggle [C]laude CLI' })
+    end
+
     vim.keymap.set({ 'n', 't' }, '\\d', function()
       ftm.toggle({
         name = 'Lazydocker',

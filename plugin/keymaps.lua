@@ -87,8 +87,9 @@ vim.keymap.set('n', '<leader>N', function()
     col = col,
     border = 'rounded',
   }
-  vim.api.nvim_open_win(buf, true, opts) -- open buffer in floating window
+  local win = vim.api.nvim_open_win(buf, true, opts)
   vim.api.nvim_set_option_value('filetype', 'notes.markdown', { buf = buf })
+  vim.api.nvim_set_option_value('winbar', '%t %m', { win = win })
 end, { desc = 'Open [N]otes in floating window' })
 
 vim.keymap.set('n', 'j', function()
